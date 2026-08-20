@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área Administrativa | Escola de Libras</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .sistema-header {
+            background: #0a0a0a;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+            padding: 18px 0;
+        }
+        .sistema-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .sistema-header .logo { margin-bottom: 0; }
+        .sistema-nav { display: flex; gap: 20px; align-items: center; }
+        .sistema-nav a {
+            color: #aaa;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: .25s;
+        }
+        .sistema-nav a:hover { color: #fff; }
+        .sistema-nav .btn-logout {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,.2);
+            padding: 8px 16px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: .25s;
+        }
+        .sistema-nav .btn-logout:hover {
+            background: var(--red);
+            border-color: var(--red);
+        }
+        .page-hero {
+            padding: 185px 0 100px;
+            background:
+                radial-gradient(circle at 80% 40%, rgba(184,32,37,.24), transparent 30%),
+                #0c0c0c;
+            border-bottom: 1px solid var(--line);
+        }
+        .page-hero .container { position: relative; z-index: 2; }
+        .page-hero h1 {
+            max-width: 800px;
+            margin: 18px 0 12px;
+            font-size: clamp(50px, 7vw, 78px);
+        }
+        .page-hero p { color: #999; max-width: 620px; }
+        .dark-section { background: #101010; padding: 100px 0; }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: var(--line);
+            margin-top: 45px;
+        }
+        .dashboard-card {
+            background: #151515;
+            padding: 35px;
+            min-height: 200px;
+            transition: .3s;
+        }
+        .dashboard-card:hover { background: #1a1a1a; }
+        .dashboard-card h3 {
+            font-family: 'Barlow Condensed', sans-serif;
+            text-transform: uppercase;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        .dashboard-card p {
+            color: #888;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+        .dashboard-card .value {
+            font-family: 'Barlow Condensed', sans-serif;
+            font-size: 42px;
+            color: var(--red);
+            line-height: 1;
+        }
+        .dashboard-card .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #666;
+            margin-top: 8px;
+        }
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 45px;
+        }
+        .schedule-table th,
+        .schedule-table td {
+            padding: 16px 20px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+            font-size: 14px;
+        }
+        .schedule-table th {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #888;
+            font-weight: 600;
+            background: #0a0a0a;
+        }
+        .schedule-table tr:hover td { background: #151515; }
+        .schedule-table td { color: #ccc; }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: rgba(184,32,37,.2);
+            color: #ff8a8d;
+            border: 1px solid rgba(184,32,37,.3);
+        }
+        .badge-confirmed {
+            background: rgba(34,197,94,.15);
+            color: #4ade80;
+            border-color: rgba(34,197,94,.3);
+        }
+        .actions { display: flex; gap: 10px; }
+        .actions a {
+            color: #aaa;
+            font-size: 12px;
+            font-weight: 700;
+            transition: .25s;
+        }
+        .actions a:hover { color: #fff; }
+        @media (max-width: 800px) {
+            .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+            .sistema-header .container { flex-direction: column; gap: 15px; }
+        }
+        @media (max-width: 500px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="sistema-header">
+        <div class="container">
+            <a href="../index.html" class="logo">
+                <span class="logo-mark">JB</span>
+                <span>
+                    <strong>C.T. JOAQUIM BRAVA</strong>
+                    <small>ÁREA ADMINISTRATIVA</small>
+                </span>
+            </a>
+            <nav class="sistema-nav">
+                <a href="adm.html">Início</a>
+                <a href="#alunos">Alunos</a>
+                <a href="#financeiro">Financeiro</a>
+                <a href="#relatorios">Relatórios</a>
+                <button class="btn-logout" onclick="logout()">Sair</button>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <span class="eyebrow">PAINEL ADMINISTRATIVO</span>
+                <h1>Bem-vindo, <span id="nomeAdm">Administrador</span></h1>
+                <p>Visão geral da escola, gestão de alunos, professores e indicadores de Libras.</p>
+            </div>
+        </section>
+
+        <section class="dark-section">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <span class="section-tag">RESUMO</span>
+                        <h2>Indicadores <span>gerais</span></h2>
+                    </div>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>Alunos ativos</h3>
+                        <p>Total matriculado</p>
+                        <div class="value">120</div>
+                        <div class="label">+10 este mês</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Professores</h3>
+                        <p>Equipe ativa</p>
+                        <div class="value">8</div>
+                        <div class="label">Todos disponíveis</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Turmas</h3>
+                        <p>Esta semana</p>
+                        <div class="value">20</div>
+                        <div class="label">3 níveis de Libras</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Receita</h3>
+                        <p>Mensal</p>
+                        <div class="value">R$42k</div>
+                        <div class="label">+8% vs mês anterior</div>
+                    </div>
+                </div>
+
+                <div class="section-heading" id="alunos" style="margin-top:80px;">
+                    <div>
+                        <span class="section-tag">ALUNOS</span>
+                        <h2>Últimos <span>cadastros</span></h2>
+                    </div>
+                </div>
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Nome</th>
+                            <th>Curso</th>
+                            <th>Data entrada</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Lucas Mendes</td>
+                            <td>Libras Básico</td>
+                            <td>12/08/2026</td>
+                            <td><span class="badge badge-confirmed">Ativo</span></td>
+                            <td class="actions">
+                                <a href="#">Editar</a>
+                                <a href="#">Detalhes</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Fernanda Costa</td>
+                            <td>Libras Intermediário</td>
+                            <td>08/08/2026</td>
+                            <td><span class="badge badge-confirmed">Ativo</span></td>
+                            <td class="actions">
+                                <a href="#">Editar</a>
+                                <a href="#">Detalhes</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Rafael Lima</td>
+                            <td>Libras Básico</td>
+                            <td>01/08/2026</td>
+                            <td><span class="badge">Inadimplente</span></td>
+                            <td class="actions">
+                                <a href="#">Editar</a>
+                                <a href="#">Detalhes</a>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Juliana Pereira</td>
+                            <td>Libras Avançado</td>
+                            <td>15/07/2026</td>
+                            <td><span class="badge badge-confirmed">Ativo</span></td>
+                            <td class="actions">
+                                <a href="#">Editar</a>
+                                <a href="#">Detalhes</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="section-heading" id="financeiro" style="margin-top:80px;">
+                    <div>
+                        <span class="section-tag">FINANCEIRO</span>
+                        <h2>Pagamentos <span>recentes</span></h2>
+                    </div>
+                </div>
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Aluno</th>
+                            <th>Curso</th>
+                            <th>Valor</th>
+                            <th>Vencimento</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Lucas Mendes</td>
+                            <td>Libras Básico</td>
+                            <td>R$ 180,00</td>
+                            <td>10/09/2026</td>
+                            <td><span class="badge badge-confirmed">Pago</span></td>
+                        </tr>
+                        <tr>
+                            <td>Fernanda Costa</td>
+                            <td>Libras Intermediário</td>
+                            <td>R$ 220,00</td>
+                            <td>05/09/2026</td>
+                            <td><span class="badge badge-confirmed">Pago</span></td>
+                        </tr>
+                        <tr>
+                            <td>Rafael Lima</td>
+                            <td>Libras Básico</td>
+                            <td>R$ 180,00</td>
+                            <td>10/08/2026</td>
+                            <td><span class="badge">Atrasado</span></td>
+                        </tr>
+                        <tr>
+                            <td>Juliana Pereira</td>
+                            <td>Libras Avançado</td>
+                            <td>R$ 280,00</td>
+                            <td>15/07/2027</td>
+                            <td><span class="badge badge-confirmed">Pago</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="section-heading" id="relatorios" style="margin-top:80px;">
+                    <div>
+                        <span class="section-tag">RELATÓRIOS</span>
+                        <h2>Exportar <span>dados</span></h2>
+                    </div>
+                </div>
+                <div class="dashboard-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="dashboard-card">
+                        <h3>Relatório de Alunos</h3>
+                        <p>Lista completa de alunos ativos e inativos nos cursos de Libras.</p>
+                        <a href="#" style="color:var(--red);font-weight:700;font-size:12px;">Exportar CSV →</a>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Relatório Financeiro</h3>
+                        <p>Pagamentos, inadimplência e receita dos cursos.</p>
+                        <a href="#" style="color:var(--red);font-weight:700;font-size:12px;">Exportar CSV →</a>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>Relatório de Frequência</h3>
+                        <p>Presença por turma e por aluno em Libras.</p>
+                        <a href="#" style="color:var(--red);font-weight:700;font-size:12px;">Exportar CSV →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function logout() {
+            sessionStorage.removeItem('usuarioLogado');
+            sessionStorage.removeItem('perfil');
+            window.location.href = '../index.html';
+        }
+
+        if (!sessionStorage.getItem('usuarioLogado') || sessionStorage.getItem('perfil') !== 'adm') {
+            window.location.href = '../index.html';
+        }
+
+        const usuario = sessionStorage.getItem('usuarioLogado');
+        document.getElementById('nomeAdm').textContent = usuario ? usuario.charAt(0).toUpperCase() + usuario.slice(1) : 'Administrador';
+    </script>
+</body>
+</html>

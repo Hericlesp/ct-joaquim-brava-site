@@ -1,0 +1,11 @@
+{
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "routes": [
+    { "src": "/sistema", "dest": "/sistema/index.html" },
+    { "src": "/sistema/aluno", "dest": "/sistema/aluno.html" },
+    { "src": "/sistema/professor", "dest": "/sistema/professor.html" },
+    { "src": "/sistema/adm", "dest": "/sistema/adm.html" },
+    { "src": "/sistema/admin", "dest": "/sistema/admin/index.html" }
+  ]
+}

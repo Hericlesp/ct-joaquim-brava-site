@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área do Aluno | Escola de Libras</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .login-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 75% 45%, rgba(184,32,37,.34), transparent 35%),
+                linear-gradient(135deg, #181818, #050505);
+            padding: 40px 20px;
+        }
+        .login-card {
+            background: #111;
+            border: 1px solid rgba(255,255,255,.08);
+            padding: 50px 40px;
+            max-width: 420px;
+            width: 100%;
+        }
+        .login-card .logo { margin-bottom: 30px; }
+        .login-card h2 {
+            font-family: 'Barlow Condensed', sans-serif;
+            text-transform: uppercase;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+        .login-card p {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #aaa;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            background: #0a0a0a;
+            border: 1px solid rgba(255,255,255,.12);
+            color: #fff;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: .25s;
+        }
+        .form-group input:focus {
+            border-color: var(--red);
+        }
+        .btn-login {
+            width: 100%;
+            padding: 16px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: .25s;
+            margin-top: 10px;
+        }
+        .btn-login:hover {
+            background: var(--red-dark);
+            transform: translateY(-2px);
+        }
+        .login-error {
+            background: rgba(184,32,37,.15);
+            border: 1px solid rgba(184,32,37,.4);
+            color: #ff8a8d;
+            padding: 12px 16px;
+            font-size: 13px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .login-hint {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,.08);
+            font-size: 12px;
+            color: #666;
+            line-height: 1.8;
+        }
+        .login-hint strong { color: #aaa; }
+    </style>
+</head>
+<body>
+    <div class="login-wrapper">
+        <div class="login-card">
+            <a href="../index.html" class="logo">
+                <span class="logo-mark">JB</span>
+                <span>
+                    <strong>C.T. JOAQUIM BRAVA</strong>
+                    <small>ESCOLA DE LIBRAS</small>
+                </span>
+            </a>
+            <h2>Acesso ao Sistema</h2>
+            <p>Entre com suas credenciais para acessar os cursos de Libras.</p>
+            <div class="login-error" id="loginError">Usuário ou senha incorretos.</div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="usuario">Usuário</label>
+                    <input type="text" id="usuario" name="usuario" required autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="senha">Senha</label>
+                    <input type="password" id="senha" name="senha" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-login">Entrar</button>
+            </form>
+            <div class="login-hint">
+                <strong>Contas de teste:</strong><br>
+                Aluno: aluno / aluno123<br>
+                Professor: professor / professor123<br>
+                Administrador: adm / adm123
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const usuarios = {
+            aluno: { senha: 'aluno123', perfil: 'aluno' },
+            professor: { senha: 'professor123', perfil: 'professor' },
+            adm: { senha: 'adm123', perfil: 'adm' }
+        };
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const usuario = document.getElementById('usuario').value.trim().toLowerCase();
+            const senha = document.getElementById('senha').value;
+            const errorEl = document.getElementById('loginError');
+
+            if (usuarios[usuario] && usuarios[usuario].senha === senha) {
+                sessionStorage.setItem('usuarioLogado', usuario);
+                sessionStorage.setItem('perfil', usuarios[usuario].perfil);
+                errorEl.style.display = 'none';
+                window.location.href = usuarios[usuario].perfil + '.html';
+            } else {
+                errorEl.style.display = 'block';
+            }
+        });
+
+        if (sessionStorage.getItem('usuarioLogado')) {
+            const perfil = sessionStorage.getItem('perfil');
+            window.location.href = perfil + '.html';
+        }
+    </script>
+</body>
+</html>

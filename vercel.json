@@ -2,6 +2,8 @@
   "cleanUrls": false,
   "trailingSlash": false,
   "routes": [
+    { "src": "/gifs/(.*)", "dest": "/gifs/$1" },
+    { "src": "/videos/(.*)", "dest": "/videos/$1" },
     { "src": "/sistema", "dest": "/sistema/index.html" },
     { "src": "/sistema/aluno", "dest": "/sistema/aluno.html" },
     { "src": "/sistema/professor", "dest": "/sistema/professor.html" },
